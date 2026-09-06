@@ -1,0 +1,16 @@
+name: Build macOS companion
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./script/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sony-head-tracker-ets2-macos
+          path: |
+            dist/sony-head-tracker-ets2-macos.zip
+            dist/SHA256SUMS.txt
