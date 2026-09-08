@@ -1,8 +1,0 @@
-version = 1
-name = "sony-head-tracker-ets2"
-[setup]
-script = ""
-[[actions]]
-name = "Run"
-icon = "run"
-command = "./script/build_and_run.sh"
