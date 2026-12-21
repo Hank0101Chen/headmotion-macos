@@ -99,6 +99,8 @@ if [[ -z "$CONTROLS" ]]; then
   fi
 fi
 
+"$ROOT_DIR/script/configure_ets2_profile.sh" check "$CONTROLS"
+
 PLUGIN_DIR="$GAME_APP/Contents/MacOS/plugins"
 INSTALLED_PLUGIN="$PLUGIN_DIR/sony_head_tracker_ets2.dylib"
 INSTALLED_SDK_LICENSE="$PLUGIN_DIR/sony_head_tracker_ets2-SCS-SDK-LICENSE.txt"
@@ -112,7 +114,7 @@ fi
 
 if ! /bin/mkdir -p "$PLUGIN_DIR"; then
   echo "macOS denied changes inside Euro Truck Simulator 2.app." >&2
-  echo "Allow your terminal app under Privacy & Security > App Management." >&2
+  echo "Allow Sony Head Tracker ETS2 or your terminal app under Privacy & Security > App Management." >&2
   if [[ "$GAME_APP" == /Volumes/* ]]; then
     echo "Also allow removable-volume access under Privacy & Security > Files & Folders." >&2
   fi
@@ -138,13 +140,27 @@ if [[ "$(/usr/bin/file -b "$BUILT_PLUGIN")" != *"x86_64"* ]]; then
   exit 7
 fi
 
-/usr/bin/install -m 755 "$BUILT_PLUGIN" "$INSTALLED_PLUGIN"
-/usr/bin/install -m 644 \
-  "$ROOT_DIR/third_party/scs-sdk-1.14/LICENSE.txt" "$INSTALLED_SDK_LICENSE"
-/usr/bin/codesign --force --sign - --timestamp=none "$INSTALLED_PLUGIN"
-"$ROOT_DIR/script/configure_ets2_profile.sh" install "$CONTROLS"
-
+# Stage and sign both files before replacing a working installation.
+STAGE="$(/usr/bin/mktemp -d "$PLUGIN_DIR/.sony-install.XXXXXX")"
+trap '/bin/rm -rf "$STAGE"' EXIT
+/usr/bin/install -m 755 "$BUILT_PLUGIN" "$STAGE/plugin"
+/usr/bin/install -m 644 "$ROOT_DIR/third_party/scs-sdk-1.14/LICENSE.txt" "$STAGE/license"
+/usr/bin/codesign --force --sign - --timestamp=none "$STAGE/plugin"
+if [[ -f "$INSTALLED_PLUGIN" ]]; then cp -p "$INSTALLED_PLUGIN" "$STAGE/old-plugin"; fi
+if [[ -f "$INSTALLED_SDK_LICENSE" ]]; then cp -p "$INSTALLED_SDK_LICENSE" "$STAGE/old-license"; fi
+if ! mv -f "$STAGE/plugin" "$INSTALLED_PLUGIN" ||
+   ! mv -f "$STAGE/license" "$INSTALLED_SDK_LICENSE" ||
+   ! "$ROOT_DIR/script/configure_ets2_profile.sh" install "$CONTROLS"; then
+  if [[ -f "$STAGE/old-plugin" ]]; then
+    mv -f "$STAGE/old-plugin" "$INSTALLED_PLUGIN"
+  else
+    rm -f "$INSTALLED_PLUGIN"
+  fi
+  if [[ -f "$STAGE/old-license" ]]; then
+    mv -f "$STAGE/old-license" "$INSTALLED_SDK_LICENSE"
+  else
+    rm -f "$INSTALLED_SDK_LICENSE"
+  fi
+  exit 9
+fi
 echo "Installed ETS2 absolute head-tracking plugin: $INSTALLED_PLUGIN"
-echo "Start Sony Head Tracker, press Start, then launch ETS2."
-echo "If ETS2 does not react, inspect:"
-echo "  $HOME/Library/Application Support/Euro Truck Simulator 2/game.log.txt"

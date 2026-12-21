@@ -4,22 +4,24 @@ set -euo pipefail
 MODE="${1:-}"
 CONTROLS="${2:-}"
 
-if [[ "$MODE" != "install" && "$MODE" != "uninstall" ]]; then
-  echo "usage: $0 install|uninstall /path/to/controls_osx.sii" >&2
+if [[ "$MODE" != "install" && "$MODE" != "uninstall" && "$MODE" != "check" ]]; then
+  echo "usage: $0 check|install|uninstall /path/to/controls_osx.sii" >&2
   exit 2
 fi
-if [[ ! -f "$CONTROLS" ]]; then
+if [[ ! -f "$CONTROLS" || -L "$CONTROLS" ]]; then
   echo "ETS2 controls file was not found: $CONTROLS" >&2
   exit 2
 fi
 
 for mix in trackiron trackiryaw trackirpitch trackirroll; do
-  count="$(/usr/bin/grep -Ec "mix ${mix} \`" "$CONTROLS" || true)"
+  count="$(/usr/bin/grep -Ec "mix ${mix} \`[^\`]*\`\"" "$CONTROLS" || true)"
   if [[ "$count" != "1" ]]; then
     echo "Expected exactly one '${mix}' mix in: $CONTROLS" >&2
     exit 3
   fi
 done
+
+if [[ "$MODE" == "check" ]]; then exit 0; fi
 
 BACKUP="${CONTROLS}.sony-head-tracker.backup"
 if [[ "$MODE" == "install" && ! -e "$BACKUP" ]]; then

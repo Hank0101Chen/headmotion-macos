@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- One universal macOS app with native Sony HID tracking and menu-bar controls.
+- Global recenter and the window button now reset the same tracker filter.
+- Bundled Intel ETS2 plugin with in-app setup, Steam library detection and removal.
+- Existing v0.1.0 installations can keep their plugin and profile.
+- Packaging verifies both architectures, signing and a temporary installation.
+
 ## 0.1.0
 
 Initial standalone macOS add-on for the original Sony Head Tracker app.

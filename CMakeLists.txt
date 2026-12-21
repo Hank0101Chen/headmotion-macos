@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0")
 project(sony_head_tracker_ets2 LANGUAGES CXX OBJCXX)
+set(CMAKE_OBJCXX_STANDARD 20)
 if(NOT APPLE)
     message(FATAL_ERROR "This plugin supports macOS only")
 endif()
@@ -22,26 +24,25 @@ if(BUILD_TESTING)
     set_target_properties(plugin_integration_tests PROPERTIES OSX_ARCHITECTURES "x86_64")
     add_test(NAME plugin-integration COMMAND plugin_integration_tests)
     set_tests_properties(plugin-integration PROPERTIES RUN_SERIAL TRUE)
-endif()
-if(BUILD_TESTING)
     add_executable(ets2_bridge_tests tests/test_main.cpp
         tests/ets2_input_bridge_tests.cpp src/ets2_input_bridge.cpp src/math.cpp)
     target_include_directories(ets2_bridge_tests PRIVATE include)
     add_test(NAME profile-install-roundtrip COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/profile_test.sh")
     add_test(NAME ets2-bridge COMMAND ets2_bridge_tests)
-    set(SHT_TRACKER_SOURCE "" CACHE PATH "Optional tracker source for protocol compatibility tests")
-    if(SHT_TRACKER_SOURCE)
-        target_sources(ets2_bridge_tests PRIVATE tests/tracker_compatibility_tests.cpp
-            "${SHT_TRACKER_SOURCE}/src/protocol.cpp")
-        target_include_directories(ets2_bridge_tests PRIVATE "${SHT_TRACKER_SOURCE}/include")
-    endif()
-endif()
 
-add_executable(ETS2Companion MACOSX_BUNDLE src/companion/main.mm)
-target_include_directories(ETS2Companion PRIVATE include)
-target_compile_options(ETS2Companion PRIVATE -fobjc-arc -Wall -Wextra)
-target_link_libraries(ETS2Companion PRIVATE "-framework Cocoa" "-framework Carbon")
-set_target_properties(ETS2Companion PROPERTIES
-    OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES
-    OSX_ARCHITECTURES "arm64;x86_64" OSX_DEPLOYMENT_TARGET "14.0"
-    MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/src/companion/Info.plist")
+    target_sources(ets2_bridge_tests PRIVATE tests/tracker_compatibility_tests.cpp src/protocol.cpp)
+    add_executable(tracker_tests tests/test_main.cpp tests/c_api_tests.cpp
+        tests/macos_persistence_tests.cpp tests/math_tests.cpp tests/config_tests.cpp
+        tests/orientation_tests.cpp tests/protocol_tests.cpp tests/descriptor_tests.cpp
+        tests/diagnostics_tests.cpp tests/macos_support_tests.cpp
+        src/math.cpp src/app_config.cpp src/diagnostics.cpp src/hid_descriptor.cpp
+        src/orientation.cpp src/protocol.cpp macos/Bridge/sony_head_tracker_c.mm
+        src/macos/app_config_store_macos.cpp src/macos/audio_wake_macos.cpp
+        src/macos/bluetooth_recovery_macos.mm src/macos/hid_backend_macos.cpp
+        src/macos/logger_macos.cpp src/macos/output_udp_posix.cpp)
+    target_include_directories(tracker_tests PRIVATE include macos/Bridge)
+    target_link_libraries(tracker_tests PRIVATE "-framework AudioToolbox" "-framework AudioUnit"
+        "-framework CoreAudio" "-framework CoreFoundation" "-framework Foundation"
+        "-framework IOBluetooth" "-framework IOKit")
+    add_test(NAME tracker COMMAND tracker_tests)
+endif()

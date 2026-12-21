@@ -1,4 +1,4 @@
-name: Build macOS companion
+name: Build Sony Head Tracker ETS2
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

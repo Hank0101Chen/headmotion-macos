@@ -1,104 +1,29 @@
-# Sony Head Tracker for ETS2 — macOS
+# Sony Head Tracker ETS2 macOS 整合版
 
-[English](README.md) | [下載附加工具](https://github.com/Hank0101Chen/sony-head-tracker-ets2-macos/releases/latest)
+[English](README.md) · [下載建置成品](https://github.com/Hank0101Chen/sony-head-tracker-ets2-macos/actions/workflows/build.yml)
 
-**這是原版 Sony Head Tracker 的非官方附加工具，不是追蹤 App 的替代品。**
+**日常只需開啟 SonyHeadTrackerETS2.app。** 耳機追蹤、全域置中、選單列和外掛管理都已整合。ETS2 啟動時會自行載入遊戲外掛，不必再開原版 Sony Head Tracker、ETS2 Companion、OpenTrack 或終端機。
 
-獨立的 macOS ETS2 插件與全域置中快捷鍵工具。搭配原專案的預編譯下載檔，
-不必修改、重新編譯或替換 Sony Head Tracker App。
+## 第一次使用
 
-## 下載與使用
+1. 在 GitHub Actions 選擇 main 最新成功的建置，下載 macOS 成品。解開外層及內層 ZIP，把 **0.2.0** 的 App 放到「應用程式」。舊版 v0.1.0 只有附加工具。整合版採 ad-hoc 簽署，尚未經 Apple 公證。
+2. 退出原版追蹤器、選單列的 ETS2 Companion 和遊戲，再開啟新版 App。**若之前已裝好 v0.1.0 外掛且使用相同設定檔，可直接跳到第 4 步。**
+3. 按 **Game setup…**，確認 Steam 遊戲和設定檔位置，按一次 **Install / Update**。找不到遊戲時可按 **Choose…**。有多個角色時，請從 `~/Library/Application Support/Euro Truck Simulator 2/` 的 `steam_profiles` 或 `profiles` 選取對應角色的 `controls_osx.sii`。
+4. 連上耳機，按 **Start**。若系統詢問，在「隱私權與安全性 → 輸入監控」允許新版 App，重新開啟後再按 Start。確認角度會跟著頭部改變，再開啟 ETS2 並使用已設定的角色。
+5. 看向正前方，按 **Control–Option–R** 置中。主視窗和選單列都能更改或關閉快捷鍵。關閉視窗仍會繼續追蹤，可從耳機圖示重新開啟、停止或退出。
 
-1. 從 [原專案 v2.2.0 release](https://github.com/NicholasSlattery/sony-head-tracker/releases/tag/v2.2.0)
-   下載 `sony-head-tracker-v2.2.0-macos-universal.zip`。使用裡面的 App，依原說明給予 Input Monitoring 權限。
-2. 解壓本專案的 `sony-head-tracker-ets2-macos.zip`。這個套件包含已編譯的插件、
-   `ETS2Companion.app` 及安裝腳本，不需要 Xcode 或 CMake。
-3. 關閉 ETS2，執行套件裡的 `install.command`。預設尋找 Steam 的遊戲和唯一設定檔。
-   若有多個設定檔或自訂遊戲位置，在 Terminal 執行：
+快捷鍵和 Recenter 按鈕會直接重設追蹤中心，App 和遊戲共用同一組角度。首次使用會嘗試沿用舊版 Companion 的快捷鍵。追蹤設定與原版 App 分開保存。
 
-   ```sh
-   ./install.command --game-app "/path/to/Euro Truck Simulator 2.app" --controls "/path/to/controls_osx.sii"
-   ```
+## 相容性與移除
 
-4. 開啟原版 Sony Head Tracker App，UDP 設為 **4242**，按 **Start**。
-5. 開啟 `ETS2Companion.app`，選單列會出現 **ETS2**。啟動 ETS2 並使用已設定的 profile。
-6. 看向正前方，按 **Control–Option–R**，重新設定遊戲視角中心。
+- 需要 macOS 14 以上及支援 Android Head Tracker HID 的耳機。這個版本未包含 AirPods 或通用滑鼠控制。
+- App 支援 Apple Silicon 和 Intel。遊戲外掛供 x86_64 macOS 版 ETS2 使用，Apple Silicon 需透過 Rosetta 執行遊戲。
+- 本機 UDP 4242 傳送姿態、4243 傳送 JSON，外掛保留舊版 4244 接收功能。請勿同時開啟其他追蹤器或舊版 Companion。超過 500 毫秒沒有新姿態時，外掛會停用追蹤。
+- 安裝器會將外掛與 SCS 授權放進遊戲的 `Contents/MacOS/plugins`，修改四個 TrackIR 綁定。若寫入被拒絕，請檢查「App 管理」和卸除式卷宗權限。遊戲更新後若外掛消失，可重新安裝。
+- 退出遊戲後按 **Game setup… → Remove plugin…**，會移除所有角色共用的外掛，並把所選角色的四個綁定恢復到 TrackIR 預設值。首次備份 `controls_osx.sii.sony-head-tracker.backup` 會保留且不覆寫。原本自訂的綁定可從備份取回。
 
-工具為 ad-hoc 簽署、尚未 notarize。下載後首次開啟如被 macOS 阻擋，
-可在 System Settings > Privacy & Security 使用 Open Anyway。
-快捷鍵工具只註冊指定的全域按鍵，不讀取耳機、不操控滑鼠。
+## 開發與授權
 
-## 全域置中的範圍
+使用具備 Swift 6 的完整 Xcode 執行 `./script/build_and_run.sh --verify`。以 CMake 3.25 以上及 `./script/package.sh` 執行測試並產生 `dist/` 內的單一 App 壓縮檔及校驗碼。整合測試需允許本機 UDP，Apple Silicon 需安裝 Rosetta。自動化測試使用臨時設定檔，實體耳機與遊戲視角需另行驗證。
 
-原版 GUI App 沒有外部置中接口，不能靠附加工具直接呼叫它內部的 recenter。
-這個專案在 **ETS2 插件內**用三維旋轉重新設定中心：
-
-```text
-原版 Sony Head Tracker App → UDP 4242 → ETS2 插件 → 遊戲視角
-                                              ↑
-選單列工具 → 全域快捷鍵 → UDP 4244 置中命令 ────┘
-```
-
-因此原版 App 顯示的角度不會歸零；ETS2 中的視角會歸零。
-快捷鍵不是替原版 App、其他遊戲或 OpenTrack 提供通用置中接口。
-原版下載包內的 CLI 另有 SIGUSR1 接口，但此工具不使用它，也不向 GUI 發送信號。
-
-快捷鍵可選 ⌃⌥R、⌃⇧R、⌘⇧R、⌃⌥C 或 Off，設定會保存。
-註冊失敗會顯示提示，可改用另一組；不要同時執行舊版內建快捷鍵工具。
-選單列的「Recenter sent」只代表命令送出，不代表遊戲已收到。
-遊戲尚未啟動、尚未載入輸入插件、暫停輸入輪詢或沒有新鮮姿態時，請恢復追蹤後再按一次。
-
-中心以當前有效姿態設定，500 ms 無資料就停用輸出；過期時按置中不會使用舊姿態。
-中心在短暫斷線後保留，重啟遊戲會重設。原 App 若重啟或按了自身的 Recenter，
-請再按一次本工具快捷鍵，重新建立遊戲中心。
-
-## 相容性
-
-- 原版 v2.2.0 macOS App／CLI 的 48-byte OpenTrack UDP 格式：
-  六個 little-endian double，依序為 x、y、z、yaw、pitch、roll，角度單位為度。
-- 不依賴 sony-head-tracker-macos 的 Mouse Look；不需要 OpenTrack。
-- App 與本工具需要 macOS 14+。選單列工具是 arm64/x86_64 universal；
-  插件為 x86_64，供 Intel macOS ETS2 使用，Apple Silicon 遊戲透過 Rosetta 載入。
-- 不支援 Windows ETS2 或未來改成 arm64 的遊戲執行檔，除非另行調整插件架構。
-- UDP 4242、4244 必須空出給插件，不要同時開啟 OpenTrack 接收器或多個 tracker sender。
-- 保留 0.2 度穩定區及絕對視角輸出，不使用 anti-windup。
-
-## 安裝、移除與備份
-
-安裝器將 dylib 和 SCS SDK license 放進遊戲 `Contents/MacOS/plugins`，
-只修改 profile 中四個 `trackir*` expressions。首次修改前建立
-`controls_osx.sii.sony-head-tracker.backup`，後續不覆寫它。
-
-關閉遊戲，執行 `uninstall.command`（支援同樣路徑參數），並從選單列退出工具。
-移除會還原四個**標準** TrackIR expressions；若先前有自訂設定，請從保留的備份手動恢復。
-刪除或移走 ETS2Companion.app 即可移除快捷鍵工具，沒有背景 daemon 或自動啟動項目。
-
-## 從原始碼建置
-
-此 repo 自包含，使用 CMake 3.25+ 及 Xcode macOS SDK：
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-./script/build_and_run.sh
-./script/package.sh
-```
-
-`script/package.sh` 產出 `dist/sony-head-tracker-ets2-macos.zip` 及 SHA256SUMS.txt。
-從原始碼直接安裝插件用 `./script/install_ets2_plugin.sh`；根目錄的
-`install.command` 則專供預編譯套件使用。
-
-可選 `-DSHT_TRACKER_SOURCE=/absolute/path/to/sony-head-tracker`，額外測試原版 serializer。
-這是唯一可選的跨 repo 建置依賴；正常建置不需要原 repo。
-SCS 整合測試以 x86_64 執行，在 Apple Silicon 需要 Rosetta，並需允許本機 UDP socket。
-
-測試涵蓋姿態轉換、過期、異常封包、置中、旋轉跨界與 SCS callback/UDP 置中整合。
-自動化測試不等同於耳機與 ETS2 內的完整實機驗證。
-
-## 來源與授權
-
-衍生自 [NicholasSlattery/sony-head-tracker](https://github.com/NicholasSlattery/sony-head-tracker)
-及本機 sony-head-tracker-macos 工作目錄的 ETS2 插件。
-追蹤相關程式保留 MIT LICENSE；SCS SDK 使用 third_party/scs-sdk-1.14/LICENSE.txt。
-這是非官方專案，與 Sony 或 SCS Software 無隸屬關係。
+整合自 [Sony Head Tracker v2.2.0](https://github.com/NicholasSlattery/sony-head-tracker/tree/e351e9d)，沿用 [MIT 授權](LICENSE) 及 [SCS SDK 授權](third_party/scs-sdk-1.14/LICENSE.txt)。本專案與 Sony、SCS Software 無隸屬關係。
