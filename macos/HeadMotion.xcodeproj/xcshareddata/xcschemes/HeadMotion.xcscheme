@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1E927EE25D81542F0D606446"
-               BuildableName = "SonyHeadTrackerETS2.app"
-               BlueprintName = "SonyHeadTrackerETS2"
-               ReferencedContainer = "container:SonyHeadTrackerETS2.xcodeproj">
+               BlueprintIdentifier = "A3B5701BFF60B85534F0BC46"
+               BuildableName = "HeadMotion.app"
+               BlueprintName = "HeadMotion"
+               ReferencedContainer = "container:HeadMotion.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E927EE25D81542F0D606446"
-            BuildableName = "SonyHeadTrackerETS2.app"
-            BlueprintName = "SonyHeadTrackerETS2"
-            ReferencedContainer = "container:SonyHeadTrackerETS2.xcodeproj">
+            BlueprintIdentifier = "A3B5701BFF60B85534F0BC46"
+            BuildableName = "HeadMotion.app"
+            BlueprintName = "HeadMotion"
+            ReferencedContainer = "container:HeadMotion.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -55,10 +55,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E927EE25D81542F0D606446"
-            BuildableName = "SonyHeadTrackerETS2.app"
-            BlueprintName = "SonyHeadTrackerETS2"
-            ReferencedContainer = "container:SonyHeadTrackerETS2.xcodeproj">
+            BlueprintIdentifier = "A3B5701BFF60B85534F0BC46"
+            BuildableName = "HeadMotion.app"
+            BlueprintName = "HeadMotion"
+            ReferencedContainer = "container:HeadMotion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -74,10 +74,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1E927EE25D81542F0D606446"
-            BuildableName = "SonyHeadTrackerETS2.app"
-            BlueprintName = "SonyHeadTrackerETS2"
-            ReferencedContainer = "container:SonyHeadTrackerETS2.xcodeproj">
+            BlueprintIdentifier = "A3B5701BFF60B85534F0BC46"
+            BuildableName = "HeadMotion.app"
+            BlueprintName = "HeadMotion"
+            ReferencedContainer = "container:HeadMotion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

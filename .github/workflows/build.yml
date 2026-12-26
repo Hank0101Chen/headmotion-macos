@@ -1,4 +1,4 @@
-name: Build Sony Head Tracker ETS2
+name: Build HeadMotion
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -10,7 +10,7 @@ jobs:
       - run: ./script/package.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: sony-head-tracker-ets2-macos
+          name: headmotion-macos
           path: |
-            dist/sony-head-tracker-ets2-macos.zip
+            dist/headmotion-macos.zip
             dist/SHA256SUMS.txt

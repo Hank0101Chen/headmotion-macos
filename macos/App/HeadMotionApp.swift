@@ -1,16 +1,16 @@
 import SwiftUI
 
 @main
-struct SonyHeadTrackerApp: App {
+struct HeadMotionApp: App {
     @State private var tracker = TrackerModel()
 
     var body: some Scene {
-        Window("Sony Head Tracker ETS2", id: "tracker") {
+        Window("HeadMotion", id: "tracker") {
             ContentView(tracker: tracker)
                 .frame(minWidth: 760, minHeight: 560)
                 .onAppear { GlobalShortcut.shared.attach(to: tracker) }
         }
-        .defaultSize(width: 830, height: 710)
+        .defaultSize(width: 830, height: 760)
         .commands {
             CommandMenu("Tracking") {
                 Button("Recenter") { tracker.recenter() }
@@ -18,7 +18,7 @@ struct SonyHeadTrackerApp: App {
                     .disabled(!tracker.isRunning)
             }
         }
-        MenuBarExtra("ETS2", systemImage: tracker.isRunning ? "headphones.circle.fill" : "headphones") {
+        MenuBarExtra("HeadMotion", systemImage: tracker.isRunning ? "headphones.circle.fill" : "headphones") {
             TrackingMenu(tracker: tracker)
         }
         Settings {
@@ -33,18 +33,21 @@ private struct TrackingMenu: View {
     let tracker: TrackerModel
 
     var body: some View {
-        Button("Show Sony Head Tracker ETS2") {
+        Button("Show HeadMotion") {
             openWindow(id: "tracker")
             NSApp.activate(ignoringOtherApps: true)
         }
         Button(tracker.isRunning ? "Stop tracking" : "Start tracking") {
             if tracker.isRunning { tracker.stop() } else { tracker.start() }
         }
+        if let name = tracker.camera.targetName {
+            Button("Pause mouse look · " + name) { tracker.camera.pause() }
+        }
         Button("Recenter") { tracker.recenter() }.disabled(!tracker.isRunning)
         ShortcutPicker()
         Divider()
         SettingsLink()
-        Button("Quit Sony Head Tracker ETS2") {
+        Button("Quit HeadMotion") {
             tracker.stop()
             NSApp.terminate(nil)
         }

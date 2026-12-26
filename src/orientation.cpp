@@ -23,7 +23,7 @@ MotionSample OrientationFilter::process(MotionSample sample) {
     const Vec3 angular = sample.angularVelocity.value_or(Vec3{});
     latestRaw_ = rotationVectorToQuaternion(sample.rotationVector);
     if (!initialized_) { filtered_ = latestRaw_; center_ = latestRaw_; last_ = sample.receivedAt; initialized_ = true; }
-    if (recenterPending_) { center_ = latestRaw_; drift_ = {}; gyroBias_={}; integratedDrift_={}; recenterPending_ = false; }
+    if (recenterPending_) { filtered_ = center_ = latestRaw_; drift_ = {}; gyroBias_={}; integratedDrift_={}; recenterPending_ = false; }
     const auto dt = std::clamp(std::chrono::duration<double>(sample.receivedAt - last_).count(), 0.0, 0.1);
     last_ = sample.receivedAt;
     const auto speed = std::sqrt(angular.x*angular.x + angular.y*angular.y + angular.z*angular.z);

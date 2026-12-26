@@ -19,6 +19,7 @@ typedef struct {
     bool has_gyroscope;
     bool has_accelerometer;
     uint8_t reset_counter;
+    bool recentered;
     double packets_per_second;
     double receive_latency_ms;
 } SHTSample;
@@ -56,6 +57,9 @@ bool sht_start(SHTHandle *handle,
                SHTSampleCallback sample_callback,
                SHTStatusCallback status_callback,
                void *context);
+// Start the same HID pipeline without opening or sending on any UDP sockets.
+bool sht_start_mouse(SHTHandle *handle, SHTSampleCallback sample_callback,
+                     SHTStatusCallback status_callback, void *context);
 void sht_stop(SHTHandle *handle);
 void sht_recenter(SHTHandle *handle);
 void sht_set_filter(SHTHandle *handle,

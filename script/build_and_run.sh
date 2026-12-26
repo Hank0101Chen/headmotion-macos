@@ -2,11 +2,11 @@
 set -euo pipefail
 
 MODE="${1:-run}"
-APP_NAME="SonyHeadTrackerETS2"
-BUNDLE_ID="io.github.Hank0101Chen.SonyHeadTrackerETS2"
+APP_NAME="HeadMotion"
+BUNDLE_ID="io.github.Hank0101Chen.HeadMotion"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DERIVED_DATA="$ROOT_DIR/build/DerivedData"
-PROJECT="$ROOT_DIR/macos/SonyHeadTrackerETS2.xcodeproj"
+PROJECT="$ROOT_DIR/macos/HeadMotion.xcodeproj"
 APP_BUNDLE="$DERIVED_DATA/Build/Products/Debug/$APP_NAME.app"
 APP_BINARY="$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 DEBUG_ENTITLEMENTS="$ROOT_DIR/macos/Debug.entitlements"

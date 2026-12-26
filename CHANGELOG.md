@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — HeadMotion
+
+- Use relative mouse movement in ETS2 and other mouse-look games without installing plugins.
+- Switch between Follow, Continuous and Hybrid with saved sensitivity, inversion and dead zone.
+- Press Control–Option–M in the game to enable or pause. Lose focus or tracking to pause automatically.
+- Keep OpenTrack UDP as an exclusive alternative and the old plugin as an optional source build.
+- Package one universal HeadMotion.app. No game files are changed.
+
 ## 0.2.0
 
 - One universal macOS app with native Sony HID tracking and menu-bar controls.

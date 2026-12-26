@@ -11,6 +11,7 @@
 #include <vector>
 
 TEST(c_api_rejects_null_handle_and_invalid_ports) {
+    CHECK(!sht_start_mouse(nullptr, nullptr, nullptr, nullptr));
     CHECK(!sht_start(nullptr, 4242, nullptr, nullptr, nullptr));
     auto* handle = sht_create();
     CHECK(handle != nullptr);
@@ -53,7 +54,7 @@ TEST(c_api_diagnostics_are_bounded_null_terminated_and_redacted) {
     CHECK(sht_get_diagnostics(handle, output.data(), output.size()) == required);
     CHECK(output.back() == '\0');
     const std::string text(output.data());
-    CHECK(text.find("Sony Head Tracker diagnostics") != std::string::npos);
+    CHECK(text.find("HeadMotion diagnostics") != std::string::npos);
     CHECK(text.find("[verified compatible headset]") != std::string::npos);
     std::array<char, 8> shortOutput{};
     CHECK(sht_get_diagnostics(handle, shortOutput.data(), shortOutput.size()) == required);

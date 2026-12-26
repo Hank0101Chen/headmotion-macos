@@ -1,0 +1,534 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00AD60C71EAE4C82C1E21A4A /* hid_descriptor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D35108CFC2AB7E245D1D2E43 /* hid_descriptor.cpp */; };
+		08FAD35FD3C94E9BA1E70456 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE613674DC7D86DC2B712D64 /* SettingsView.swift */; };
+		0E715A0F2BBB411E9E4FAC70 /* diagnostics.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FE53C8D93131D8162325BFB0 /* diagnostics.cpp */; };
+		17CD2AE37636CF4E1663E11E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4472374D6BE0CE5B8319DBCE /* ContentView.swift */; };
+		1AB13FFEF6623FFCABE6B94A /* sony-head-tracker-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 12E75AB2F9D1F9F31320051A /* sony-head-tracker-LICENSE.txt */; };
+		23E8AF59B6B7AE4B84BB80F0 /* TelemetryGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA888C0FE4D1540DD0072F7 /* TelemetryGraphView.swift */; };
+		265E5A1BC27E1CBD4729151E /* GameCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9E351376E6698E1C0E08C2 /* GameCamera.swift */; };
+		2CA950F27B845999355D9878 /* TrackerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F15B9B4BB2AC836B64F3B81 /* TrackerModel.swift */; };
+		31E25B8D2F351B8A9BD111EC /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63AFA134E0090B198AFE52AC /* CoreAudio.framework */; };
+		427ABA2EBA495F221DBCC61E /* app_config_store_macos.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C4B9F5B860BCF7FC189BBF7F /* app_config_store_macos.cpp */; };
+		42EB10CB8E9FB90563BE60BD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E15655D86D9B08451D409C3F /* Foundation.framework */; };
+		4531A8C80860B76F2873ED75 /* ThirdPartyLicensesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDDAB608C6AC15A2F0C62573 /* ThirdPartyLicensesView.swift */; };
+		5C6F6D0C39B26B58F5147D48 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 078099023EE7FAF628818904 /* AudioToolbox.framework */; };
+		5FA855DA12775492DECFF01C /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1E55BB9EC85D29897CBFA632 /* IOKit.framework */; };
+		68E0BA16932912DF2AD4AEBC /* audio_wake_macos.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7FA2EB6C8317C4E7ACAB07B0 /* audio_wake_macos.cpp */; };
+		71E79A1306DE27925202E5FB /* orientation.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3F59D2F02A03329CB66940EF /* orientation.cpp */; };
+		7AD92E0AC93049B98F7D2CA2 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE018694D445D8FE7FA1044E /* CoreFoundation.framework */; };
+		7DB49A96A94DA08B86E1425C /* math.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B3E0CEEDBC16031334F9C0F8 /* math.cpp */; };
+		7EC2E08FDBEB48B8B13B8A35 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0246D0F3FC3DF51C57062300 /* Carbon.framework */; };
+		915586F65BF6BC8CCBF6D3F1 /* ConnectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FE6C15158954D18D6C7516 /* ConnectionHeaderView.swift */; };
+		94B16F16AEDEF2DD8B491CD9 /* MouseLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2685BB16E36CE4F5CEF590DC /* MouseLook.swift */; };
+		9737D2E148881286E05B6664 /* GlobalShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 394B480FF4B31D00C030C161 /* GlobalShortcut.swift */; };
+		97CA57667C6C77F4A6BB6460 /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 16F7EC3419D4D2FBC122B5FF /* AudioUnit.framework */; };
+		A0BC6FAFD5AE85B3829E8B1E /* logger_macos.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7EE216A4E376CA8E2C12E563 /* logger_macos.cpp */; };
+		A337ADAF7983399766F961B3 /* protocol.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2321EEC06BBB0654ED1C4839 /* protocol.cpp */; };
+		A40E80AEDA8F7330E552668A /* output_udp_posix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B3F61B707D8A2033469BA17 /* output_udp_posix.cpp */; };
+		AF96BA1B60958E30B6274332 /* hid_backend_macos.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5CB5CA948296D19B6CBEC6C7 /* hid_backend_macos.cpp */; };
+		B076941B38C93734E86A524C /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB23DB20F4222B239C1CADCE /* IOBluetooth.framework */; };
+		B6D229B8E32E587519653A95 /* CameraPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A446734435FD00C5C1C709A /* CameraPanel.swift */; };
+		B71AEDFCFB68C8854E0EF1CF /* OrientationReadoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB9DD87D5C4D4E2707BD43 /* OrientationReadoutView.swift */; };
+		BC485A4F56FD4532B0FEBFC3 /* sony_head_tracker_c.mm in Sources */ = {isa = PBXBuildFile; fileRef = DB888FA36C5F5D189C7E1AD0 /* sony_head_tracker_c.mm */; };
+		C40459A2C39981663AB17376 /* app_config.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6BAAC86DFFBF1D5C7C2AE212 /* app_config.cpp */; };
+		CC57E9823894DC904E493F82 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73A70854DEAE985DA2681D7C /* CoreGraphics.framework */; };
+		DDDE3690593D16B372A32B68 /* bluetooth_recovery_macos.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3477165A5E324DDB9BDACF8E /* bluetooth_recovery_macos.mm */; };
+		F0E7E0CABE77839B383BEFED /* HeadMotionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E583A40E416DDEBC9B0A0F /* HeadMotionApp.swift */; };
+		F3129A80B8F5DCE257CF5213 /* DeviceInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB16C4803E34673447B2BA0 /* DeviceInspectorView.swift */; };
+		F60D1CAEBE3A4769C577B516 /* ApplicationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2325A204D28A2EE684A2B3E0 /* ApplicationServices.framework */; };
+		F9DE4D8AB05B3D0854AD30A5 /* OutputStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC78701EF8ED8E4C2B7D2BD8 /* OutputStatusView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0246D0F3FC3DF51C57062300 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		078099023EE7FAF628818904 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		095AB2F2B83AD1AC8F7E6E6A /* HeadMotion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HeadMotion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0CB16C4803E34673447B2BA0 /* DeviceInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceInspectorView.swift; sourceTree = "<group>"; };
+		12E75AB2F9D1F9F31320051A /* sony-head-tracker-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "sony-head-tracker-LICENSE.txt"; sourceTree = "<group>"; };
+		16F7EC3419D4D2FBC122B5FF /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = System/Library/Frameworks/AudioUnit.framework; sourceTree = SDKROOT; };
+		1E55BB9EC85D29897CBFA632 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		2321EEC06BBB0654ED1C4839 /* protocol.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = protocol.cpp; sourceTree = "<group>"; };
+		2325A204D28A2EE684A2B3E0 /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
+		2685BB16E36CE4F5CEF590DC /* MouseLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseLook.swift; sourceTree = "<group>"; };
+		2B9E351376E6698E1C0E08C2 /* GameCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCamera.swift; sourceTree = "<group>"; };
+		2F15B9B4BB2AC836B64F3B81 /* TrackerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerModel.swift; sourceTree = "<group>"; };
+		3477165A5E324DDB9BDACF8E /* bluetooth_recovery_macos.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = bluetooth_recovery_macos.mm; sourceTree = "<group>"; };
+		394B480FF4B31D00C030C161 /* GlobalShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalShortcut.swift; sourceTree = "<group>"; };
+		3F59D2F02A03329CB66940EF /* orientation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = orientation.cpp; sourceTree = "<group>"; };
+		4472374D6BE0CE5B8319DBCE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		49E583A40E416DDEBC9B0A0F /* HeadMotionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadMotionApp.swift; sourceTree = "<group>"; };
+		4BA888C0FE4D1540DD0072F7 /* TelemetryGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryGraphView.swift; sourceTree = "<group>"; };
+		511348D796A8FF4BBC3D0BB5 /* SonyHeadTracker-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SonyHeadTracker-Bridging-Header.h"; sourceTree = "<group>"; };
+		5B3F61B707D8A2033469BA17 /* output_udp_posix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = output_udp_posix.cpp; sourceTree = "<group>"; };
+		5CB5CA948296D19B6CBEC6C7 /* hid_backend_macos.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = hid_backend_macos.cpp; sourceTree = "<group>"; };
+		63AFA134E0090B198AFE52AC /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		66FE6C15158954D18D6C7516 /* ConnectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionHeaderView.swift; sourceTree = "<group>"; };
+		6A446734435FD00C5C1C709A /* CameraPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPanel.swift; sourceTree = "<group>"; };
+		6BAAC86DFFBF1D5C7C2AE212 /* app_config.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = app_config.cpp; sourceTree = "<group>"; };
+		73A70854DEAE985DA2681D7C /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		7EE216A4E376CA8E2C12E563 /* logger_macos.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = logger_macos.cpp; sourceTree = "<group>"; };
+		7FA2EB6C8317C4E7ACAB07B0 /* audio_wake_macos.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = audio_wake_macos.cpp; sourceTree = "<group>"; };
+		AE613674DC7D86DC2B712D64 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B20E19BFC2A06B134564CC20 /* sony_head_tracker_c.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sony_head_tracker_c.h; sourceTree = "<group>"; };
+		B3E0CEEDBC16031334F9C0F8 /* math.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = math.cpp; sourceTree = "<group>"; };
+		BB23DB20F4222B239C1CADCE /* IOBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOBluetooth.framework; path = System/Library/Frameworks/IOBluetooth.framework; sourceTree = SDKROOT; };
+		BBFB9DD87D5C4D4E2707BD43 /* OrientationReadoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationReadoutView.swift; sourceTree = "<group>"; };
+		BDDAB608C6AC15A2F0C62573 /* ThirdPartyLicensesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThirdPartyLicensesView.swift; sourceTree = "<group>"; };
+		C4B9F5B860BCF7FC189BBF7F /* app_config_store_macos.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = app_config_store_macos.cpp; sourceTree = "<group>"; };
+		D35108CFC2AB7E245D1D2E43 /* hid_descriptor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = hid_descriptor.cpp; sourceTree = "<group>"; };
+		DB888FA36C5F5D189C7E1AD0 /* sony_head_tracker_c.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = sony_head_tracker_c.mm; sourceTree = "<group>"; };
+		E15655D86D9B08451D409C3F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		EC78701EF8ED8E4C2B7D2BD8 /* OutputStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputStatusView.swift; sourceTree = "<group>"; };
+		EE018694D445D8FE7FA1044E /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
+		FE53C8D93131D8162325BFB0 /* diagnostics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = diagnostics.cpp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		21B7BC8A223552B6C22F5834 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EC2E08FDBEB48B8B13B8A35 /* Carbon.framework in Frameworks */,
+				F60D1CAEBE3A4769C577B516 /* ApplicationServices.framework in Frameworks */,
+				5C6F6D0C39B26B58F5147D48 /* AudioToolbox.framework in Frameworks */,
+				97CA57667C6C77F4A6BB6460 /* AudioUnit.framework in Frameworks */,
+				31E25B8D2F351B8A9BD111EC /* CoreAudio.framework in Frameworks */,
+				7AD92E0AC93049B98F7D2CA2 /* CoreFoundation.framework in Frameworks */,
+				CC57E9823894DC904E493F82 /* CoreGraphics.framework in Frameworks */,
+				42EB10CB8E9FB90563BE60BD /* Foundation.framework in Frameworks */,
+				B076941B38C93734E86A524C /* IOBluetooth.framework in Frameworks */,
+				5FA855DA12775492DECFF01C /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0C42330D020664A8F71F065D /* macos */ = {
+			isa = PBXGroup;
+			children = (
+				C4B9F5B860BCF7FC189BBF7F /* app_config_store_macos.cpp */,
+				7FA2EB6C8317C4E7ACAB07B0 /* audio_wake_macos.cpp */,
+				3477165A5E324DDB9BDACF8E /* bluetooth_recovery_macos.mm */,
+				5CB5CA948296D19B6CBEC6C7 /* hid_backend_macos.cpp */,
+				7EE216A4E376CA8E2C12E563 /* logger_macos.cpp */,
+				5B3F61B707D8A2033469BA17 /* output_udp_posix.cpp */,
+			);
+			path = macos;
+			sourceTree = "<group>";
+		};
+		0C7DDF77EE10B1425D7A6275 = {
+			isa = PBXGroup;
+			children = (
+				171BE3B10765E5B056B077DD /* App */,
+				7C1A9A85EB56E029F9319BF6 /* Bridge */,
+				11F0852953076622FF9EF6B7 /* Resources */,
+				DDDEEA89D36FF3F7C1D99D0E /* unified-ets2 */,
+				6E88D8C85458F346F5C8DA03 /* Frameworks */,
+				578BB7C62AD8B2FE3C90C431 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		11F0852953076622FF9EF6B7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				12E75AB2F9D1F9F31320051A /* sony-head-tracker-LICENSE.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		171BE3B10765E5B056B077DD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6A446734435FD00C5C1C709A /* CameraPanel.swift */,
+				66FE6C15158954D18D6C7516 /* ConnectionHeaderView.swift */,
+				4472374D6BE0CE5B8319DBCE /* ContentView.swift */,
+				0CB16C4803E34673447B2BA0 /* DeviceInspectorView.swift */,
+				2B9E351376E6698E1C0E08C2 /* GameCamera.swift */,
+				394B480FF4B31D00C030C161 /* GlobalShortcut.swift */,
+				49E583A40E416DDEBC9B0A0F /* HeadMotionApp.swift */,
+				2685BB16E36CE4F5CEF590DC /* MouseLook.swift */,
+				BBFB9DD87D5C4D4E2707BD43 /* OrientationReadoutView.swift */,
+				EC78701EF8ED8E4C2B7D2BD8 /* OutputStatusView.swift */,
+				AE613674DC7D86DC2B712D64 /* SettingsView.swift */,
+				4BA888C0FE4D1540DD0072F7 /* TelemetryGraphView.swift */,
+				BDDAB608C6AC15A2F0C62573 /* ThirdPartyLicensesView.swift */,
+				2F15B9B4BB2AC836B64F3B81 /* TrackerModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		578BB7C62AD8B2FE3C90C431 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				095AB2F2B83AD1AC8F7E6E6A /* HeadMotion.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6E88D8C85458F346F5C8DA03 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2325A204D28A2EE684A2B3E0 /* ApplicationServices.framework */,
+				078099023EE7FAF628818904 /* AudioToolbox.framework */,
+				16F7EC3419D4D2FBC122B5FF /* AudioUnit.framework */,
+				0246D0F3FC3DF51C57062300 /* Carbon.framework */,
+				63AFA134E0090B198AFE52AC /* CoreAudio.framework */,
+				EE018694D445D8FE7FA1044E /* CoreFoundation.framework */,
+				73A70854DEAE985DA2681D7C /* CoreGraphics.framework */,
+				E15655D86D9B08451D409C3F /* Foundation.framework */,
+				BB23DB20F4222B239C1CADCE /* IOBluetooth.framework */,
+				1E55BB9EC85D29897CBFA632 /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7C1A9A85EB56E029F9319BF6 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				B20E19BFC2A06B134564CC20 /* sony_head_tracker_c.h */,
+				DB888FA36C5F5D189C7E1AD0 /* sony_head_tracker_c.mm */,
+				511348D796A8FF4BBC3D0BB5 /* SonyHeadTracker-Bridging-Header.h */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		CD0DFF036A03A022AD7D5C5C /* src */ = {
+			isa = PBXGroup;
+			children = (
+				6BAAC86DFFBF1D5C7C2AE212 /* app_config.cpp */,
+				FE53C8D93131D8162325BFB0 /* diagnostics.cpp */,
+				D35108CFC2AB7E245D1D2E43 /* hid_descriptor.cpp */,
+				B3E0CEEDBC16031334F9C0F8 /* math.cpp */,
+				3F59D2F02A03329CB66940EF /* orientation.cpp */,
+				2321EEC06BBB0654ED1C4839 /* protocol.cpp */,
+				0C42330D020664A8F71F065D /* macos */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		DDDEEA89D36FF3F7C1D99D0E /* unified-ets2 */ = {
+			isa = PBXGroup;
+			children = (
+				CD0DFF036A03A022AD7D5C5C /* src */,
+			);
+			name = "unified-ets2";
+			path = ..;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A3B5701BFF60B85534F0BC46 /* HeadMotion */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9788C8715F33E69A660520A6 /* Build configuration list for PBXNativeTarget "HeadMotion" */;
+			buildPhases = (
+				290018F9C7EABA1409D32D3D /* Sources */,
+				BCE2C48F3F93A290759F710D /* Resources */,
+				21B7BC8A223552B6C22F5834 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeadMotion;
+			packageProductDependencies = (
+			);
+			productName = HeadMotion;
+			productReference = 095AB2F2B83AD1AC8F7E6E6A /* HeadMotion.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DB365887C6C323B9BEA712B8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A3B5701BFF60B85534F0BC46 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 539EC761E6582DAE7E13BFE2 /* Build configuration list for PBXProject "HeadMotion" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0C7DDF77EE10B1425D7A6275;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 578BB7C62AD8B2FE3C90C431 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A3B5701BFF60B85534F0BC46 /* HeadMotion */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BCE2C48F3F93A290759F710D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AB13FFEF6623FFCABE6B94A /* sony-head-tracker-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		290018F9C7EABA1409D32D3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6D229B8E32E587519653A95 /* CameraPanel.swift in Sources */,
+				915586F65BF6BC8CCBF6D3F1 /* ConnectionHeaderView.swift in Sources */,
+				17CD2AE37636CF4E1663E11E /* ContentView.swift in Sources */,
+				F3129A80B8F5DCE257CF5213 /* DeviceInspectorView.swift in Sources */,
+				265E5A1BC27E1CBD4729151E /* GameCamera.swift in Sources */,
+				9737D2E148881286E05B6664 /* GlobalShortcut.swift in Sources */,
+				F0E7E0CABE77839B383BEFED /* HeadMotionApp.swift in Sources */,
+				94B16F16AEDEF2DD8B491CD9 /* MouseLook.swift in Sources */,
+				B71AEDFCFB68C8854E0EF1CF /* OrientationReadoutView.swift in Sources */,
+				F9DE4D8AB05B3D0854AD30A5 /* OutputStatusView.swift in Sources */,
+				08FAD35FD3C94E9BA1E70456 /* SettingsView.swift in Sources */,
+				23E8AF59B6B7AE4B84BB80F0 /* TelemetryGraphView.swift in Sources */,
+				4531A8C80860B76F2873ED75 /* ThirdPartyLicensesView.swift in Sources */,
+				2CA950F27B845999355D9878 /* TrackerModel.swift in Sources */,
+				C40459A2C39981663AB17376 /* app_config.cpp in Sources */,
+				427ABA2EBA495F221DBCC61E /* app_config_store_macos.cpp in Sources */,
+				68E0BA16932912DF2AD4AEBC /* audio_wake_macos.cpp in Sources */,
+				DDDE3690593D16B372A32B68 /* bluetooth_recovery_macos.mm in Sources */,
+				0E715A0F2BBB411E9E4FAC70 /* diagnostics.cpp in Sources */,
+				AF96BA1B60958E30B6274332 /* hid_backend_macos.cpp in Sources */,
+				00AD60C71EAE4C82C1E21A4A /* hid_descriptor.cpp in Sources */,
+				A0BC6FAFD5AE85B3829E8B1E /* logger_macos.cpp in Sources */,
+				7DB49A96A94DA08B86E1425C /* math.cpp in Sources */,
+				71E79A1306DE27925202E5FB /* orientation.cpp in Sources */,
+				A40E80AEDA8F7330E552668A /* output_udp_posix.cpp in Sources */,
+				A337ADAF7983399766F961B3 /* protocol.cpp in Sources */,
+				BC485A4F56FD4532B0FEBFC3 /* sony_head_tracker_c.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		247CA88A552BBCF6B35FB21E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		84F91E8248DFBD0E950C4354 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../include",
+					"$(PROJECT_DIR)/Bridge",
+				);
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.Hank0101Chen.HeadMotion;
+				PRODUCT_NAME = HeadMotion;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(PROJECT_DIR)/Bridge/SonyHeadTracker-Bridging-Header.h";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		BA4B96559A9D28FCA82141CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E6174C5637E3CFB7452115C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/../include",
+					"$(PROJECT_DIR)/Bridge",
+				);
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.Hank0101Chen.HeadMotion;
+				PRODUCT_NAME = HeadMotion;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(PROJECT_DIR)/Bridge/SonyHeadTracker-Bridging-Header.h";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		539EC761E6582DAE7E13BFE2 /* Build configuration list for PBXProject "HeadMotion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				247CA88A552BBCF6B35FB21E /* Debug */,
+				BA4B96559A9D28FCA82141CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9788C8715F33E69A660520A6 /* Build configuration list for PBXNativeTarget "HeadMotion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6174C5637E3CFB7452115C6 /* Debug */,
+				84F91E8248DFBD0E950C4354 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DB365887C6C323B9BEA712B8 /* Project object */;
+}

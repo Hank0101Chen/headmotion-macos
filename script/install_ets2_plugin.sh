@@ -114,7 +114,7 @@ fi
 
 if ! /bin/mkdir -p "$PLUGIN_DIR"; then
   echo "macOS denied changes inside Euro Truck Simulator 2.app." >&2
-  echo "Allow Sony Head Tracker ETS2 or your terminal app under Privacy & Security > App Management." >&2
+  echo "Allow your terminal app under Privacy & Security > App Management." >&2
   if [[ "$GAME_APP" == /Volumes/* ]]; then
     echo "Also allow removable-volume access under Privacy & Security > Files & Folders." >&2
   fi
@@ -126,7 +126,7 @@ if [[ "$SKIP_BUILD" == "0" ]]; then
     echo "CMake 3.25 or later is required." >&2
     exit 6
   fi
-  cmake -S "$ROOT_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release
+  cmake -S "$ROOT_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release -DBUILD_LEGACY_ETS2=ON
   cmake --build "$BUILD_DIR" --target sony_head_tracker_ets2 --parallel
 fi
 

@@ -1,4 +1,4 @@
-name: SonyHeadTrackerETS2
+name: HeadMotion
 
 options:
   deploymentTarget:
@@ -10,7 +10,7 @@ configs:
   Release: release
 
 targets:
-  SonyHeadTrackerETS2:
+  HeadMotion:
     type: application
     platform: macOS
     deploymentTarget: "14.0"
@@ -30,11 +30,6 @@ targets:
       - path: ../src/macos/output_udp_posix.cpp
       - path: ../src/macos/logger_macos.cpp
       - path: ../src/macos/app_config_store_macos.cpp
-    postBuildScripts:
-      - name: Embed ETS2 input plugin and installer
-        script: |
-          "$PROJECT_DIR/../script/embed_plugin.sh"
-        basedOnDependencyAnalysis: false
     dependencies:
       - sdk: Carbon.framework
       - sdk: ApplicationServices.framework
@@ -48,9 +43,8 @@ targets:
       - sdk: IOKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.Hank0101Chen.SonyHeadTrackerETS2
-        ENABLE_USER_SCRIPT_SANDBOXING: NO
-        PRODUCT_NAME: SonyHeadTrackerETS2
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.Hank0101Chen.HeadMotion
+        PRODUCT_NAME: HeadMotion
         SWIFT_VERSION: "6.0"
         CLANG_CXX_LANGUAGE_STANDARD: c++20
         CLANG_CXX_LIBRARY: libc++
@@ -59,7 +53,7 @@ targets:
           - "$(PROJECT_DIR)/../include"
           - "$(PROJECT_DIR)/Bridge"
         SWIFT_OBJC_BRIDGING_HEADER: "$(PROJECT_DIR)/Bridge/SonyHeadTracker-Bridging-Header.h"
-        MARKETING_VERSION: "0.2.0"
+        MARKETING_VERSION: "0.3.0"
         CURRENT_PROJECT_VERSION: "1"
         CODE_SIGN_STYLE: Automatic
       configs:
@@ -70,8 +64,8 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Sony Head Tracker ETS2
-        CFBundleName: SonyHeadTrackerETS2
+        CFBundleDisplayName: HeadMotion
+        CFBundleName: HeadMotion
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
@@ -80,10 +74,10 @@ targets:
         NSHumanReadableCopyright: Uses MIT-licensed Sony Head Tracker components; unofficial and not affiliated with or endorsed by Sony.
 
 schemes:
-  SonyHeadTrackerETS2:
+  HeadMotion:
     build:
       targets:
-        SonyHeadTrackerETS2: all
+        HeadMotion: all
     run:
       config: Debug
     archive:

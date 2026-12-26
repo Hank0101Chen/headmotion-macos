@@ -123,7 +123,7 @@ struct SHTHandle {
     std::chrono::steady_clock::time_point lastUiCallback{};
     std::chrono::steady_clock::time_point lastSampleAt{};
     sony::FilterConfig diagnosticFilter{};
-    std::uint16_t diagnosticPort{4242};
+    std::uint16_t diagnosticPort{};
     std::size_t candidateCount{};
     std::size_t inputElementCount{};
     std::size_t featureElementCount{};
@@ -168,12 +168,14 @@ void deliverSample(SHTHandle& handle, sony::MotionSample sample,
                    std::atomic_bool& firstSampleReported,
                    std::wstring_view productName) {
     sony::MotionSample filtered;
+    bool recentered;
     {
         std::lock_guard lock(handle.filterMutex);
-        if (handle.recenterRequested.exchange(false)) handle.filter.recenter();
+        recentered = handle.recenterRequested.exchange(false);
+        if (recentered) handle.filter.recenter();
         filtered = handle.filter.process(std::move(sample));
     }
-    handle.udp.send(filtered);
+    if (handle.diagnosticPort != 0) handle.udp.send(filtered);
     {
         std::lock_guard lock(handle.diagnosticsMutex);
         handle.lastSampleAt = std::chrono::steady_clock::now();
@@ -185,12 +187,13 @@ void deliverSample(SHTHandle& handle, sony::MotionSample sample,
     }
     if (!handle.sampleCallback) return;
     const auto now = std::chrono::steady_clock::now();
-    if (handle.lastUiCallback.time_since_epoch().count() != 0 &&
+    if (handle.diagnosticPort != 0 && handle.lastUiCallback.time_since_epoch().count() != 0 &&
         now - handle.lastUiCallback < 33ms) {
         return;
     }
     handle.lastUiCallback = now;
-    const auto output = makeCsample(filtered);
+    auto output = makeCsample(filtered);
+    output.recentered = recentered;
     try {
         handle.sampleCallback(&output, handle.callbackContext);
     } catch (...) {
@@ -253,12 +256,12 @@ void runEngine(SHTHandle& handle, const sony::CancellationFlag& stop,
             notifyStatus(
                 handle,
                 SHT_STATUS_PERMISSION_DENIED,
-                "Input Monitoring is required. Open System Settings → Privacy & Security → Input Monitoring, enable Sony Head Tracker ETS2, then restart the app."
+                "Input Monitoring is required. Open System Settings → Privacy & Security → Input Monitoring, enable HeadMotion, then restart the app."
             );
             handle.running = false;
             return;
         }
-        if (!handle.udp.open("127.0.0.1", basePort)) {
+        if (basePort != 0 && !handle.udp.open("127.0.0.1", basePort)) {
             notifyStatus(handle, SHT_STATUS_UDP_ERROR,
                          "Could not open loopback UDP output; check network permissions");
             handle.running = false;
@@ -373,6 +376,7 @@ void runEngine(SHTHandle& handle, const sony::CancellationFlag& stop,
             handle.udp.setDeviceLabel(trackedProduct);
             std::atomic_bool firstSampleReported{};
             handle.lastUiCallback = {};
+            if (basePort == 0) handle.recenterRequested = true;
             const auto connected = handle.hid.connect(
                 *selected, {},
                 [&handle, &firstSampleReported, product = trackedProduct](auto sample) {
@@ -509,12 +513,12 @@ extern "C" void sht_destroy(SHTHandle *handle) {
     }
 }
 
-extern "C" bool sht_start(SHTHandle *handle,
+static bool startEngine(SHTHandle *handle,
                            uint16_t base_port,
                            SHTSampleCallback sample_callback,
                            SHTStatusCallback status_callback,
                            void *context) {
-    if (!handle || base_port == 0 || base_port == UINT16_MAX) return false;
+    if (!handle || base_port == UINT16_MAX) return false;
     try {
         std::unique_lock lock(handle->lifecycleMutex);
         if (handle->worker.joinable()) {
@@ -548,6 +552,16 @@ extern "C" bool sht_start(SHTHandle *handle,
         handle->running = false;
         return false;
     }
+}
+
+extern "C" bool sht_start(SHTHandle *handle, uint16_t port, SHTSampleCallback sample,
+                           SHTStatusCallback status, void *context) {
+    return port != 0 && startEngine(handle, port, sample, status, context);
+}
+
+extern "C" bool sht_start_mouse(SHTHandle *handle, SHTSampleCallback sample,
+                                 SHTStatusCallback status, void *context) {
+    return startEngine(handle, 0, sample, status, context);
 }
 
 extern "C" void sht_stop(SHTHandle *handle) {
@@ -650,19 +664,19 @@ extern "C" size_t sht_get_diagnostics(SHTHandle *handle,
             return axis == 0 ? 'X' : axis == 1 ? 'Y' : 'Z';
         };
         const auto diagnostics = std::format(
-            "Sony Head Tracker diagnostics (shareable)\n"
+            "HeadMotion diagnostics (shareable)\n"
             "App version: {}\nmacOS: {}\nArchitecture: {}\n"
             "IOHID listen access: {}\nCandidate count: {}\n"
             "Product/transport: [verified compatible headset] / macOS IOHID\n"
             "Usage: 0x0020:0x00E1\nDescriptor: {}\n"
             "Elements: input={} feature={} report-bytes={}/{}\n"
             "Feature read-back: {}\nPacket rate: {:.1f} pps\nSample age: {:.1f} ms\n"
-            "UDP: 127.0.0.1:{} / {} packets\nReconnect attempts: {}\n"
+            "UDP: {} / {} packets\nReconnect attempts: {}\n"
             "Settings: {}{} {}{} {}{}, smoothing={:.2f}, base-port={}\n"
             "Last error: {} / {}\n",
             utf8(sony::kVersion), osVersion, architecture, access, candidates,
             marker, inputElements, featureElements, inputBytes, featureBytes,
-            featureReadback, packetRate, sampleAgeMs, port, handle->udp.packetsSent(),
+            featureReadback, packetRate, sampleAgeMs, port ? std::format("127.0.0.1:{}", port) : "off", handle->udp.packetsSent(),
             reconnects,
             signText(filter.axes.sign[0]), axisText(filter.axes.source[0]),
             signText(filter.axes.sign[1]), axisText(filter.axes.source[1]),

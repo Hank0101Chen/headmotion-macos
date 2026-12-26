@@ -6,6 +6,21 @@ final class GlobalShortcut {
     static let labels = ["⌃⌥R", "⌃⇧R", "⌘⇧R", "⌃⌥C", "Off"]
     private(set) var selected = 4
     private(set) var problem: String?
+    private var mouseKey: EventHotKeyRef?
+    private(set) var mouseProblem: String?
+
+    func enableMouseToggle(_ enabled: Bool) {
+        if let mouseKey { UnregisterEventHotKey(mouseKey) }
+        mouseKey = nil
+        mouseProblem = nil
+        guard enabled else { return }
+        let id = EventHotKeyID(signature: 0x53454352, id: 2)
+        if handler == nil || RegisterEventHotKey(UInt32(kVK_ANSI_M), UInt32(controlKey | optionKey),
+                id, GetApplicationEventTarget(), 0, &mouseKey) != noErr {
+            mouseProblem = "⌃⌥M is unavailable. Free the shortcut and restart tracking."
+        }
+    }
+
     private var key: EventHotKeyRef?
     private var handler: EventHandlerRef?
     private weak var tracker: TrackerModel?
@@ -23,8 +38,12 @@ final class GlobalShortcut {
             guard GetEventParameter(event, EventParamName(kEventParamDirectObject),
                                     EventParamType(typeEventHotKeyID), nil,
                                     MemoryLayout<EventHotKeyID>.size, nil, &id) == noErr,
-                  id.signature == 0x53454352, id.id == 1 else { return OSStatus(eventNotHandledErr) }
-            Task { @MainActor in GlobalShortcut.shared.tracker?.recenter() }
+                  id.signature == 0x53454352, (id.id == 1 || id.id == 2) else { return OSStatus(eventNotHandledErr) }
+            let action = id.id
+            Task { @MainActor in
+                if action == 1 { GlobalShortcut.shared.tracker?.recenter() }
+                else { GlobalShortcut.shared.tracker?.toggleMouse() }
+            }
             return noErr
         }, 1, &spec, nil, &handler)
         guard result == noErr else {
@@ -32,6 +51,7 @@ final class GlobalShortcut {
             return
         }
         let saved = UserDefaults.standard.object(forKey: "shortcut") as? Int
+            ?? UserDefaults.standard.persistentDomain(forName: "io.github.Hank0101Chen.SonyHeadTrackerETS2")?["shortcut"] as? Int
             ?? UserDefaults.standard.persistentDomain(forName: "io.github.sony-head-tracker.ets2-companion")?["shortcut"] as? Int
             ?? 0
         select(Self.labels.indices.contains(saved) ? saved : 0)
@@ -50,7 +70,7 @@ final class GlobalShortcut {
             let id = EventHotKeyID(signature: 0x53454352, id: 1)
             guard RegisterEventHotKey(UInt32(keys[index]), UInt32(modifiers[index]), id,
                                       GetApplicationEventTarget(), 0, &key) == noErr else {
-                problem = "Shortcut in use. Quit ETS2 Companion or choose another shortcut."
+                problem = "Shortcut in use. Close the old tracker or choose another shortcut."
                 return
             }
         }

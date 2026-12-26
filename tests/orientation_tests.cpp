@@ -67,3 +67,11 @@ TEST(missing_angular_velocity_stays_missing_and_is_stable) {
     CHECK(std::isfinite(out2.euler.pitch));
     CHECK(std::isfinite(out2.euler.roll));
 }
+
+TEST(recenter_drops_the_previous_smoothed_pose_immediately) {
+    OrientationFilter filter(identityConfig(0.1));
+    filter.process(rot({0, 0, 0}));
+    filter.process(rot({0, 0, 0.5}));
+    filter.recenter();
+    CHECK_NEAR(filter.process(rot({0, 0, 0.5})).euler.yaw, 0, 1e-6);
+}

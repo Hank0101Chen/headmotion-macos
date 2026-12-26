@@ -12,11 +12,16 @@ private struct SampleSnapshot: Sendable {
     let yaw: Double
     let pitch: Double
     let roll: Double
+    let time = ProcessInfo.processInfo.systemUptime
+    let reset: UInt8
+    let recentered: Bool
     let packetsPerSecond: Double
     let gyroscope: SIMD3<Double>?
     let accelerometer: SIMD3<Double>?
 
     init(_ sample: SHTSample) {
+        reset = sample.reset_counter
+        recentered = sample.recentered
         yaw = sample.ypr_degrees.0
         pitch = sample.ypr_degrees.1
         roll = sample.ypr_degrees.2
@@ -44,7 +49,7 @@ private final class CallbackRelay: @unchecked Sendable {
 
 private final class EngineHandle: @unchecked Sendable {
     let raw: OpaquePointer?
-    let relay = CallbackRelay()
+    var relay = CallbackRelay()
 
     init() {
         raw = sht_create()
@@ -105,8 +110,28 @@ final class TrackerModel {
     private(set) var gyroscope: SIMD3<Double>?
     private(set) var accelerometer: SIMD3<Double>?
     private(set) var history: [OrientationPoint] = []
-    private(set) var isRunning = false
+    private(set) var isRunning = false {
+        didSet {
+            GlobalShortcut.shared.enableMouseToggle(isRunning && output == .mouse)
+            if !isRunning { camera.pause() }
+        }
+    }
     private(set) var diagnosticsText = "Diagnostics are not available yet."
+
+    let camera = GameCamera()
+    enum Output: String { case mouse, udp }
+    private(set) var output = Output.mouse
+
+    func selectOutput(_ output: Output) {
+        guard !isRunning else { return }
+        camera.pause()
+        self.output = output
+    }
+
+    func toggleMouse() {
+        guard isRunning, output == .mouse, case .connected = connectionState else { return }
+        camera.toggle()
+    }
 
     var smoothing = 0.18
     let udpPort: UInt16 = 4242
@@ -116,6 +141,7 @@ final class TrackerModel {
     var invertZ = true
 
     @ObservationIgnored private let engine = EngineHandle()
+    @ObservationIgnored private var lastDrawn = -Double.infinity
     @ObservationIgnored private var nextPointID: UInt64 = 0
     @ObservationIgnored private var nextDiagnosticsRefresh = Date.distantPast
 
@@ -131,26 +157,30 @@ final class TrackerModel {
     func start() {
         guard !isRunning, let handle = engine.raw else { return }
         applyFilterSettings()
+        // The old relay expires only after its native worker has joined.
+        sht_stop(handle)
+        engine.relay.model = nil
+        engine.relay = CallbackRelay()
+        engine.relay.model = self
         let context = Unmanaged.passUnretained(engine.relay).toOpaque()
-        if sht_start(
-            handle,
-            udpPort,
-            trackerSampleCallback,
-            trackerStatusCallback,
-            context
-        ) {
+        let started = output == .mouse
+            ? sht_start_mouse(handle, trackerSampleCallback, trackerStatusCallback, context)
+            : sht_start(handle, udpPort, trackerSampleCallback, trackerStatusCallback, context)
+        if started {
             isRunning = true
             connectionState = .scanning
         } else {
             connectionState = .failed(
-                message: "Could not start tracking. Check the UDP port and try again."
+                message: "Could not start tracking. Try reconnecting the headset."
             )
         }
     }
 
     func stop() {
+        camera.pause()
         guard let handle = engine.raw else { return }
         sht_stop(handle)
+        engine.relay.model = nil
         isRunning = false
         connectionState = .stopped
         packetsPerSecond = 0
@@ -205,6 +235,14 @@ final class TrackerModel {
 
     fileprivate func accept(_ sample: SampleSnapshot) {
         guard isRunning else { return }
+        if output == .mouse {
+            // Reset on the native filter's exact reference frame, even if older
+            // samples were already queued when the shortcut was pressed.
+            if sample.recentered { camera.recenter(at: sample.time) }
+            camera.update(yaw: sample.yaw, pitch: sample.pitch, reset: sample.reset, time: sample.time)
+        }
+        guard sample.time - lastDrawn >= 1.0 / 30.0 else { return }
+        lastDrawn = sample.time
         yaw = sample.yaw
         pitch = sample.pitch
         roll = sample.roll
@@ -225,6 +263,7 @@ final class TrackerModel {
     }
 
     fileprivate func accept(_ status: StatusSnapshot) {
+        if status.rawValue != SHT_STATUS_CONNECTED.rawValue { camera.pause() }
         switch status.rawValue {
         case UInt32(SHT_STATUS_STOPPED.rawValue):
             isRunning = false
