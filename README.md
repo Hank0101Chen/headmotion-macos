@@ -1,12 +1,12 @@
 # HeadMotion for macOS
 
-[繁體中文](README.zh-TW.md) · [Download a build](https://github.com/Hank0101Chen/headmotion-macos/actions/workflows/build.yml)
+[繁體中文](README.zh-TW.md) · [Download HeadMotion](https://github.com/Hank0101Chen/headmotion-macos/releases/latest) · [GitHub Actions](https://github.com/Hank0101Chen/headmotion-macos/actions/workflows/build.yml)
 
 Use a compatible Sony headset to turn the camera in games that accept macOS mouse movement. **Mouse Look** converts yaw and pitch into relative horizontal and vertical motion. ETS2 uses the same controls as other games. HeadMotion does not install plugins, edit game files or require OpenTrack for this mode.
 
 ## Play
 
-1. Download the **headmotion-macos** artifact from a successful main build. Unzip it and the inner `headmotion-macos.zip`. Move **HeadMotion.app** into Applications. Builds are ad-hoc signed and not notarized.
+1. Download **[headmotion-macos.zip](https://github.com/Hank0101Chen/headmotion-macos/releases/latest/download/headmotion-macos.zip)** from Releases. Unzip it and move **HeadMotion.app** into Applications. Builds are ad-hoc signed and not notarized.
 2. Quit any previous tracker or companion. Connect the headset. Select **Mouse Look** and click **Allow Accessibility…** to allow mouse events in System Settings. Click **Start** and grant **Input Monitoring** for headset input if prompted. Restart the app after granting permissions if necessary.
 3. Check that the live angles respond. Enter the game, enable its normal mouse camera and face forward. Press **Control–Option–M** to start camera movement. The first fresh sample sets neutral. Press the same shortcut to pause before opening in-game menus.
 4. Use **Control–Option–R** to set a new neutral pose. To reset the in-game view itself, pause, center the camera using the game's controls, then resume facing forward.

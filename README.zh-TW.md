@@ -1,12 +1,12 @@
 # HeadMotion for macOS
 
-[English](README.md) · [下載建置成品](https://github.com/Hank0101Chen/headmotion-macos/actions/workflows/build.yml)
+[English](README.md) · [下載 HeadMotion](https://github.com/Hank0101Chen/headmotion-macos/releases/latest) · [GitHub Actions](https://github.com/Hank0101Chen/headmotion-macos/actions/workflows/build.yml)
 
 將相容 Sony 耳機的左右轉頭與上下點頭轉換成滑鼠相對位移。**ETS2 和其他支援滑鼠視角的遊戲共用 Mouse Look**，不需安裝遊戲外掛、修改遊戲檔案或另開 OpenTrack。
 
 ## 第一次使用
 
-1. 在 GitHub Actions 選擇 main 最近成功的建置，下載 **headmotion-macos**，解開外層和內層 ZIP，將 **HeadMotion.app** 放到「應用程式」。App 採 ad-hoc 簽署，尚未經 Apple 公證。
+1. 從 Releases 下載 **[headmotion-macos.zip](https://github.com/Hank0101Chen/headmotion-macos/releases/latest/download/headmotion-macos.zip)**，解壓縮後將 **HeadMotion.app** 放到「應用程式」。App 採 ad-hoc 簽署，尚未經 Apple 公證。
 2. 退出舊追蹤器和 Companion，連上耳機。選擇 **Mouse Look**，按 **Allow Accessibility…** 允許「輔助使用」以送出滑鼠事件。按 **Start**，依提示授予讀取耳機所需的「輸入監控」權限。若系統要求，重新開啟後再按 Start。
 3. 確認角度會跟著頭部改變。進入遊戲，開啟平常的滑鼠視角，面向正前方按 **⌃⌥M** 開始控制。第一筆新資料會成為中立位置。開啟遊戲選單前可再按一次暫停。
 4. **⌃⌥R** 重新校準頭部中立位置。若要重設遊戲畫面，先暫停，用遊戲自己的控制將鏡頭轉回正前方，再面向前方恢復。
